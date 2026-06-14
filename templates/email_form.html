@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Auto Mail Generator</title>
+</head>
+
+<body>
+  <h1>Auto Mail Generator</h1>
+
+  <!-- Flash messages (errors / info) -->
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+  <div style="border:1px solid #f00; background:#ffecec; padding:10px; margin-bottom:12px;">
+    {% for msg in messages %}
+    <div>{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <form method="post" action="/generate">
+    <label>Your name:<br>
+      <input name="candidate_name" required value="{{ candidate_name|default('') }}">
+    </label><br><br>
+
+    <label>Recipient name:<br>
+      <input name="recipient_name" value="{{ recipient_name|default('') }}">
+    </label><br><br>
+
+    <label>Company:<br>
+      <input name="company" required value="{{ company|default('') }}">
+    </label><br><br>
+
+    <label>Role / reason for outreach:<br>
+      <input name="role" required value="{{ role|default('') }}">
+    </label><br><br>
+
+    <label>Tone:<br>
+      <select name="tone">
+        <option {% if tone=='Professional' %}selected{% endif %}>Professional</option>
+        <option {% if tone=='Friendly' %}selected{% endif %}>Friendly</option>
+        <option {% if tone=='Concise' %}selected{% endif %}>Concise</option>
+        <option {% if tone=='Enthusiastic' %}selected{% endif %}>Enthusiastic</option>
+      </select>
+    </label><br><br>
+
+    <label>Optional custom template (paste text to override):<br>
+      <textarea name="custom_template" rows="6" cols="60">{{ custom_template|default('') }}</textarea>
+    </label><br><br>
+
+    <button type="submit">Generate</button>
+  </form>
+</body>
+
+</html>

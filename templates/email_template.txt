@@ -1,0 +1,16 @@
+Subject: Cold outreach for {{role}} at {{company}}
+
+You are asked to write a short cold email from "{{candidate_name}}" to "{{recipient_name}}" at "{{company}}" about the role or topic "{{role}}".
+Tone: {{tone}}.
+
+Constraints:
+- Give a single-line subject (start the output with "Subject: ...").
+- Keep body to ~4-8 sentences (concise).
+- Include one sentence that offers a low-friction next step (e.g., "Are you available for a 15-minute call next week?").
+- If recipient_name is blank, use a neutral opening like "Hello" or "Hi there".
+- Avoid overclaiming; be humble but confident.
+
+Output format:
+Subject: <single line subject>
+<blank line>
+<body of the email>
